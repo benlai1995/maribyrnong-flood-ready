@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flood Recovery & Preparedness — Maribyrnong City Council</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2b45;
+    --blue: #1a5c8a;
+    --mid: #2980b9;
+    --sky: #d6eaf8;
+    --accent: #e67e22;
+    --accent-light: #fdebd0;
+    --red: #c0392b;
+    --red-light: #fadbd8;
+    --green: #1e8449;
+    --green-light: #d5f5e3;
+    --sand: #f5f0e8;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #5d6d7e;
+    --border: #d5d8dc;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(13,43,69,0.10);
+    --shadow-lg: 0 12px 48px rgba(13,43,69,0.16);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── LANGUAGE BAR ── */
+  .lang-bar {
+    background: var(--navy);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .lang-bar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lang-bar span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .lang-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.5); }
+  .lang-more {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+    text-decoration: underline;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .site-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .council-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-mark svg { width: 26px; height: 26px; }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong { display: block; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .logo-text small { font-size: 11px; color: var(--muted); }
+  .header-nav { margin-left: auto; display: flex; gap: 4px; }
+  .nav-link {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .nav-link:hover { background: var(--sky); color: var(--blue); }
+  .nav-link.active { color: var(--blue); font-weight: 500; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a4a6e 60%, #1e6799 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 64px 24px 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 Q15 20 30 30 Q45 40 60 30' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3C/svg%3E") repeat;
+    background-size: 60px 60px;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .breadcrumb {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  .breadcrumb a:hover { color: rgba(255,255,255,0.8); }
+  .breadcrumb span { opacity: 0.4; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 680px;
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    max-width: 580px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .new-resident-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .new-resident-cta:hover { background: rgba(255,255,255,0.25); }
+  .new-resident-cta .arrow { font-size: 16px; }
+
+  /* ── TRIAGE ── */
+  .triage-section {
+    max-width: 1100px;
+    margin: -36px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+  }
+  .triage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .triage-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-top: 4px solid transparent;
+    text-decoration: none;
+  }
+  .triage-card:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(13,43,69,0.2); }
+  .triage-card.urgent { border-color: var(--red); }
+  .triage-card.financial { border-color: var(--accent); }
+  .triage-card.prepare { border-color: var(--green); }
+  .triage-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 22px;
+  }
+  .urgent .triage-icon { background: var(--red-light); }
+  .financial .triage-icon { background: var(--accent-light); }
+  .prepare .triage-icon { background: var(--green-light); }
+  .triage-card h3 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .triage-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .triage-tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .urgent .triage-tag { color: var(--red); }
+  .financial .triage-tag { color: var(--accent); }
+  .prepare .triage-tag { color: var(--green); }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 40px;
+    align-items: start;
+  }
+  .content { min-width: 0; }
+  .sidebar { position: sticky; top: 80px; }
+
+  /* ── SECTION CARDS ── */
+  .section-block {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background: var(--mid);
+    border-radius: 2px;
+  }
+  .section-block h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .section-block .lead {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.65;
+    border-left: 3px solid var(--sky);
+    padding-left: 16px;
+  }
+  .section-block p { font-size: 15px; color: #2c3e50; line-height: 1.7; margin-bottom: 14px; }
+
+  /* ── URGENT CALLOUT ── */
+  .urgent-box {
+    background: var(--red-light);
+    border: 1.5px solid #e74c3c;
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .urgent-box h3 { font-size: 16px; font-weight: 600; color: var(--red); margin-bottom: 4px; }
+  .urgent-box .phone {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--red);
+    letter-spacing: -0.02em;
+    display: block;
+    margin: 6px 0 4px;
+  }
+  .urgent-box small { font-size: 13px; color: #922b21; }
+
+  /* ── SERVICE CARDS ── */
+  .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .service-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    background: var(--sand);
+    transition: border-color 0.15s;
+  }
+  .service-card:hover { border-color: var(--mid); }
+  .service-card h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .service-card .service-number { font-size: 18px; font-weight: 600; color: var(--blue); margin: 4px 0; }
+  .service-card small { font-size: 12px; color: var(--muted); display: block; }
+  .service-card .interpreter { font-size: 11px; color: var(--green); font-weight: 600; margin-top: 6px; }
+
+  /* ── RESIDENT TYPE TABS ── */
+  .resident-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+  .res-tab {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .res-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+  }
+  .res-tab:hover:not(.active) { border-color: var(--blue); color: var(--blue); }
+  .res-panel { display: none; }
+  .res-panel.active { display: block; }
+  .res-content {
+    background: var(--sky);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    border-left: 4px solid var(--blue);
+  }
+  .res-content h4 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+  .res-content ul { padding-left: 18px; }
+  .res-content li { font-size: 14px; color: #2c3e50; margin-bottom: 6px; line-height: 1.5; }
+  .res-content .res-cta {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--blue);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* ── ROLES TABLE ── */
+  .roles-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+  .roles-table th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .roles-table th:first-child { border-radius: 8px 0 0 0; }
+  .roles-table th:last-child { border-radius: 0 8px 0 0; }
+  .roles-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+  .roles-table tr:nth-child(even) td { background: var(--sky); }
+  .roles-table tr:last-child td { border-bottom: none; }
+  .roles-table tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+  .roles-table tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+  .roles-table td strong { color: var(--navy); }
+
+  /* ── MAP SECTION ── */
+  .map-embed {
+    background: var(--sky);
+    border-radius: var(--radius-sm);
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid var(--border);
+    margin-top: 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+  }
+  .map-embed:hover { background: #c5dff5; }
+  .map-embed .map-icon { font-size: 36px; }
+  .map-embed span { font-size: 14px; color: var(--blue); font-weight: 500; }
+  .map-embed small { font-size: 12px; color: var(--muted); }
+
+  /* ── ADDRESS LOOKUP ── */
+  .lookup-form { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .lookup-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.15s;
+    background: var(--white);
+  }
+  .lookup-form input:focus { border-color: var(--blue); }
+  .lookup-form button {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .lookup-form button:hover { background: var(--blue); }
+  .lookup-result {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    display: none;
+  }
+  .lookup-result.show { display: block; }
+  .lookup-result.high { background: var(--red-light); border-left: 4px solid var(--red); color: var(--red); }
+  .lookup-result.medium { background: var(--accent-light); border-left: 4px solid var(--accent); color: #7d4a00; }
+  .lookup-result.low { background: var(--green-light); border-left: 4px solid var(--green); color: var(--green); }
+
+  /* ── NEW RESIDENT SECTION ── */
+  .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .step-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    background: var(--white);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .step-card h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .step-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── FEEDBACK ── */
+  .feedback-box {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 28px;
+    color: white;
+    margin-top: 24px;
+  }
+  .feedback-box h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .feedback-box p { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+  .feedback-form { display: flex; flex-direction: column; gap: 10px; }
+  .feedback-form textarea {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+  }
+  .feedback-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+  .feedback-form button {
+    align-self: flex-start;
+    background: white;
+    color: var(--navy);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.15s;
+  }
+  .feedback-form button:hover { opacity: 0.85; }
+
+  /* ── SIDEBAR ── */
+  .sidebar-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .sidebar-card h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.15s;
+    cursor: pointer;
+  }
+  .sidebar-link:last-child { border-bottom: none; }
+  .sidebar-link:hover { color: var(--blue); }
+  .sidebar-link .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sidebar-card .emergency-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--red);
+    display: block;
+    margin: 8px 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .sidebar-card .emergency-label { font-size: 13px; color: var(--muted); }
+  .alert-box {
+    background: #fff3cd;
+    border: 1px solid #f0c040;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #7d6200;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .alert-box .alert-icon { font-size: 16px; flex-shrink: 0; }
+
+  /* ── MENTAL HEALTH ── */
+  .mh-strip {
+    background: linear-gradient(135deg, #1a3a5c, #2471a3);
+    border-radius: var(--radius);
+    padding: 28px;
+    color: white;
+    margin-bottom: 12px;
+  }
+  .mh-strip h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .mh-strip p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 14px; }
+  .mh-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mh-tag {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── INSURANCE INFO CARDS ── */
+  .info-steps { counter-reset: steps; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .info-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px;
+    background: var(--sand);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .info-step-num {
+    counter-increment: steps;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .info-step h5 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+  .info-step p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding: 48px 24px 32px;
+    margin-top: 40px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  footer h4 { color: white; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  footer p, footer a { font-size: 13px; line-height: 1.7; }
+  footer a { color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 6px; }
+  footer a:hover { color: white; }
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 8px;
+  }
+  .acknowledgement {
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: italic;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero h1, .hero-sub, .new-resident-cta { animation: fadeUp 0.6s ease both; }
+  .hero-sub { animation-delay: 0.1s; }
+  .new-resident-cta { animation-delay: 0.2s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .triage-grid { grid-template-columns: 1fr; }
+    .service-grid, .steps-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .header-nav { display: none; }
+  }
+  @media (max-width: 600px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .section-block { padding: 24px 20px; }
+    .hero { padding: 48px 20px 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar" role="navigation" aria-label="Language selection">
+  <div class="lang-bar-inner">
+    <span>Read in:</span>
+    <button class="lang-btn">Tiếng Việt</button>
+    <button class="lang-btn">العربية</button>
+    <button class="lang-btn">中文</button>
+    <button class="lang-btn">हिन्दी</button>
+    <button class="lang-btn">Soomaali</button>
+    <button class="lang-btn">ਪੰਜਾਬੀ</button>
+    <button class="lang-btn">Ελληνικά</button>
+    <button class="lang-more">+ 35 more languages</button>
+  </div>
+</div>
+
+<!-- SITE HEADER -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="#" class="council-logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 18 Q8 10 13 14 Q18 18 23 10" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M3 22 Q8 14 13 18 Q18 22 23 14" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <strong>Maribyrnong City Council</strong>
+        <small>City of Maribyrnong</small>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="#" class="nav-link">Residents</a>
+      <a href="#" class="nav-link">Community</a>
+      <a href="#" class="nav-link">Business</a>
+      <a href="#" class="nav-link active">Emergency</a>
+      <a href="#" class="nav-link">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="#">Home</a> <span>›</span>
+      <a href="#">Residents</a> <span>›</span>
+      <a href="#">Emergency Management</a> <span>›</span>
+      Flood Recovery
+    </div>
+    <h1>Flood Recovery &amp; Preparedness</h1>
+    <p class="hero-sub">Resources for residents who have been affected by flooding, and to help you prepare for the future. If you're new to Maribyrnong, start below — this area has a known flood risk you should know about.</p>
+    <a href="#new-resident" class="new-resident-cta">
+      🏠 New to Maribyrnong? Start here <span class="arrow">↓</span>
+    </a>
+  </div>
+</section>
+
+<!-- TRIAGE -->
+<div class="triage-section">
+  <div class="triage-grid">
+    <a class="triage-card urgent" href="#urgent-help">
+      <div class="triage-icon">🆘</div>
+      <h3>I need urgent help right now</h3>
+      <p>Emergency accommodation, crisis support, or immediate financial assistance after a flood event.</p>
+      <span class="triage-tag">→ Crisis services</span>
+    </a>
+    <a class="triage-card financial" href="#insurance">
+      <div class="triage-icon">📋</div>
+      <h3>Insurance &amp; financial help</h3>
+      <p>Making a claim, what to do if you're uninsured, free legal and financial counselling for residents and renters.</p>
+      <span class="triage-tag">→ Insurance guide</span>
+    </a>
+    <a class="triage-card prepare" href="#prepare">
+      <div class="triage-icon">🗺️</div>
+      <h3>Prepare my home</h3>
+      <p>Check your property's flood risk, get your personalised flood risk card, and know your evacuation plan.</p>
+      <span class="triage-tag">→ Risk &amp; preparedness</span>
+    </a>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+  <div class="content">
+
+    <!-- URGENT HELP -->
+    <div class="section-block" id="urgent-help">
+      <div class="section-label">Immediate support</div>
+      <h2>If you need help right now</h2>
+      <p class="lead">You do not need to be in a life-threatening emergency to call for help. If you have lost belongings, are unable to return home, or are struggling to cope — these services are here for you.</p>
+
+      <div class="urgent-box">
+        <h3>Emergency Recovery Victoria Hotline</h3>
+        <span class="phone">1800 560 760</span>
+        <small>Monday to Friday, 8:30am – 5:00pm &nbsp;·&nbsp; Interpreter available — ask when you call &nbsp;·&nbsp; Covers: repairs, accommodation, financial support, mental health referrals</small>
+      </div>
+
+      <div class="service-grid">
+        <div class="service-card">
+          <h4>Lifeline — Crisis support</h4>
+          <div class="service-number">13 11 14</div>
+          <small>24 hours, 7 days a week</small>
+          <span class="interpreter">✓ Interpreter available via TIS</span>
+        </div>
+        <div class="service-card">
+          <h4>Safe Steps — Family violence</h4>
+          <div class="service-number">1800 015 188</div>
+          <small>24 hours, 7 days a week</small>
+          <span class="interpreter">✓ Interpreter available</span>
+        </div>
+        <div class="service-card">
+          <h4>Kids Helpline</h4>
+          <div class="service-number">1800 551 800</div>
+          <small>24 hours · Ages 5–25</small>
+          <span class="interpreter">✓ Interpreter available</span>
+        </div>
+        <div class="service-card">
+          <h4>MensLine Australia</h4>
+          <div class="service-number">1300 789 978</div>
+          <small>24 hours, 7 days a week</small>
+          <span class="interpreter">✓ Interpreter available via TIS</span>
+        </div>
+        <div class="service-card">
+          <h4>InTouch — Multicultural family violence</h4>
+          <div class="service-number">1800 755 988</div>
+          <small>Mon–Fri 9am–5pm</small>
+          <span class="interpreter">✓ Multilingual staff</span>
+        </div>
+        <div class="service-card">
+          <h4>Djirra — For Aboriginal people</h4>
+          <div class="service-number">1800 105 303</div>
+          <small>Mon–Fri 9am–5pm</small>
+          <span class="interpreter">✓ Aboriginal-led service</span>
+        </div>
+      </div>
+
+      <p style="margin-top:16px; font-size:13px; color:var(--muted);">
+        <strong>Need an interpreter?</strong> You can call TIS National on <strong>131 450</strong> (free) before calling any government agency. Tell them which language you need and the number you want to call — they will connect you with an interpreter.
+      </p>
+    </div>
+
+    <!-- MENTAL HEALTH -->
+    <div class="section-block" id="mental-health">
+      <div class="section-label">Wellbeing</div>
+      <h2>Mental health &amp; family support</h2>
+      <p class="lead">Feeling anxious, exhausted, or overwhelmed after a flood is a normal response — not a sign of weakness. Recovery from a major flood event can take years, and it's common to feel the effects long after the water recedes.</p>
+
+      <div class="mh-strip">
+        <h4>It's normal to feel this way</h4>
+        <p>Floods cause loss of belongings, disruption to routines, financial stress, and uncertainty about the future. Conflict at home, difficulty sleeping, withdrawal from others, and persistent worry are all recognised signs of disaster-related stress. Seeking support is a sign of strength, not failure.</p>
+        <div class="mh-tags">
+          <span class="mh-tag">Anxiety &amp; stress</span>
+          <span class="mh-tag">Grief &amp; loss</span>
+          <span class="mh-tag">Relationship stress</span>
+          <span class="mh-tag">Financial worry</span>
+          <span class="mh-tag">Sleep difficulties</span>
+        </div>
+      </div>
+
+      <div class="service-grid">
+        <div class="service-card">
+          <h4>Head to Health</h4>
+          <div class="service-number">1800 595 212</div>
+          <small>Free mental health support &amp; resources</small>
+          <span class="interpreter">✓ Interpreter available</span>
+        </div>
+        <div class="service-card">
+          <h4>GenWest</h4>
+          <div class="service-number">1800 436 937</div>
+          <small>Local western suburbs support service</small>
+          <span class="interpreter">✓ Multicultural services</span>
+        </div>
+        <div class="service-card">
+          <h4>Headspace — Young people</h4>
+          <div class="service-number" style="font-size:14px"><a href="https://headspace.org.au" style="color:var(--blue);text-decoration:none">headspace.org.au</a></div>
+          <small>Mental health for ages 12–25</small>
+        </div>
+        <div class="service-card">
+          <h4>Partners in Wellbeing — Businesses</h4>
+          <div class="service-number">1300 375 330</div>
+          <small>Free support for business owners</small>
+        </div>
+      </div>
+
+      <p style="margin-top:20px; font-size:14px; color:var(--muted);">
+        <strong>For families:</strong> Children often show distress differently to adults — through behaviour changes, clinginess, nightmares, or regression. Resources from the <a href="https://www.salvationarmy.org.au/need-help/disasters-and-emergencies/natural-disasters-helping-kids-cope/" style="color:var(--blue)">Salvation Army</a> and <a href="http://www.youthdisasterrecovery.com.au/" style="color:var(--blue)">Youth Disaster Recovery</a> can help parents understand and support children through recovery.
+      </p>
+    </div>
+
+    <!-- INSURANCE -->
+    <div class="section-block" id="insurance">
+      <div class="section-label">Insurance &amp; legal</div>
+      <h2>Insurance, legal &amp; financial help</h2>
+      <p class="lead">The Maribyrnong Insurance Project has produced a free, plain-language guide to insurance after a flood — developed with community input and available in English and Vietnamese. Key steps and services are below.</p>
+
+      <h3 style="font-size:16px; font-weight:600; color:var(--navy); margin:20px 0 10px;">If you have insurance — what to do first</h3>
+      <div class="info-steps">
+        <div class="info-step">
+          <div class="info-step-num">1</div>
+          <div>
+            <h5>Contact your insurer within 24–72 hours</h5>
+            <p>Notify them as soon as it is safe to do so. Delays can complicate your claim. Ask for a claim number and the name of the person you spoke with.</p>
+          </div>
+        </div>
+        <div class="info-step">
+          <div class="info-step-num">2</div>
+          <div>
+            <h5>Document all damage before removing anything</h5>
+            <p>Take photos and video of every room, every damaged item. Keep damaged items where possible — do not throw things away until your insurer advises.</p>
+          </div>
+        </div>
+        <div class="info-step">
+          <div class="info-step-num">3</div>
+          <div>
+            <h5>Keep all receipts for emergency costs</h5>
+            <p>Emergency accommodation, cleaning, and temporary repairs may be claimable. Keep every receipt and record every expense.</p>
+          </div>
+        </div>
+        <div class="info-step">
+          <div class="info-step-num">4</div>
+          <div>
+            <h5>If you disagree with the outcome — you can appeal</h5>
+            <p>Contact <strong>WestJustice</strong> (free legal help) or the <strong>Australian Financial Complaints Authority (AFCA)</strong> for free dispute resolution. You do not need to accept the first decision.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:16px; font-weight:600; color:var(--navy); margin:24px 0 12px;">Information for your situation</h3>
+      <div class="resident-tabs">
+        <button class="res-tab active" onclick="showTab('owner-insured')">Homeowner (insured)</button>
+        <button class="res-tab" onclick="showTab('owner-uninsured')">Homeowner (uninsured)</button>
+        <button class="res-tab" onclick="showTab('renter-insured')">Renter (with contents insurance)</button>
+        <button class="res-tab" onclick="showTab('renter-uninsured')">Renter (no insurance)</button>
+      </div>
+
+      <div id="owner-insured" class="res-panel active">
+        <div class="res-content">
+          <h4>Homeowner with building &amp; contents insurance</h4>
+          <ul>
+            <li>Contact your insurer immediately and log a claim for both building damage and contents.</li>
+            <li>Your policy may cover temporary accommodation — ask specifically about this.</li>
+            <li>You are entitled to an independent building assessment if you dispute the insurer's valuation.</li>
+            <li>If your claim is denied, contact WestJustice or AFCA for free advice.</li>
+          </ul>
+          <span class="res-cta" onclick="window.open('https://www.maribyrnong.vic.gov.au/Residents/Emergency-Management/Maribyrnong-Flood-Recovery/Maribyrnong-Insurance-Project')">Read the full insurance guide →</span>
+        </div>
+      </div>
+      <div id="owner-uninsured" class="res-panel">
+        <div class="res-content">
+          <h4>Homeowner without insurance</h4>
+          <ul>
+            <li>Call Emergency Recovery Victoria (1800 560 760) — emergency financial assistance may be available regardless of insurance status.</li>
+            <li>Contact your bank or lender about hardship provisions — most major banks have disaster hardship programs.</li>
+            <li>Free financial counselling is available through Financial Counselling Victoria.</li>
+            <li>Disaster legal help is available through Disaster Legal Help Victoria — free and confidential.</li>
+          </ul>
+          <span class="res-cta" onclick="alert('This would link to the detailed uninsured homeowner guide')">Get financial help options →</span>
+        </div>
+      </div>
+      <div id="renter-insured" class="res-panel">
+        <div class="res-content">
+          <h4>Renter with contents insurance</h4>
+          <ul>
+            <li>Your contents insurance covers your belongings — your landlord's building insurance covers the structure.</li>
+            <li>Your landlord is responsible for making the property habitable. If it is not, they must arrange alternative accommodation or reduce your rent.</li>
+            <li>Under the Residential Tenancies Act, you can apply to VCAT for urgent repairs if your landlord does not act promptly.</li>
+            <li>Document all communications with your landlord in writing.</li>
+          </ul>
+          <span class="res-cta" onclick="alert('This would link to renters rights guidance')">Know your rights as a renter →</span>
+        </div>
+      </div>
+      <div id="renter-uninsured" class="res-panel">
+        <div class="res-content">
+          <h4>Renter without contents insurance</h4>
+          <ul>
+            <li>You may still be eligible for emergency financial assistance — call 1800 560 760 to find out.</li>
+            <li>Your landlord is still responsible for the property structure and must make urgent repairs quickly.</li>
+            <li>WestJustice provides free legal advice for renters in the western suburbs — they can help you understand your rights.</li>
+            <li>Consumer Action Law Centre offers free advice and can help if you face pressure from your landlord.</li>
+            <li>You cannot be evicted simply because you have flood damage — seek legal advice if you receive any eviction notice.</li>
+          </ul>
+          <span class="res-cta" onclick="alert('This would link to renter emergency support')">Get support now →</span>
+        </div>
+      </div>
+
+      <div style="margin-top:20px; padding:14px 18px; background:var(--sky); border-radius:var(--radius-sm); font-size:13px; color:var(--muted);">
+        <strong style="color:var(--navy);">Free help available:</strong> WestJustice — <a href="tel:1300362772" style="color:var(--blue);">1300 362 772</a> &nbsp;·&nbsp; Consumer Action Law Centre — <a href="tel:1300030054" style="color:var(--blue);">1300 030 054</a> &nbsp;·&nbsp; Financial Counselling Victoria — <a href="tel:1800007007" style="color:var(--blue);">1800 007 007</a> &nbsp;·&nbsp; Disaster Legal Help Victoria — <a href="tel:1800113432" style="color:var(--blue);">1800 113 432</a>
+      </div>
+    </div>
+
+    <!-- FLOOD RISK & PREPARE -->
+    <div class="section-block" id="prepare">
+      <div class="section-label">Know your risk</div>
+      <h2>Flood risk &amp; preparedness</h2>
+      <p class="lead">Parts of Maribyrnong are in an active flood zone around the Maribyrnong River. Knowing your property's specific risk level is the most important step you can take before a flood occurs.</p>
+
+      <h3 style="font-size:16px; font-weight:600; color:var(--navy); margin-bottom:10px;">Look up your address</h3>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:0;">Enter your address to get your property's flood risk level and find out what actions you should take.</p>
+
+      <div class="lookup-form">
+        <input type="text" id="address-input" placeholder="Enter your Maribyrnong address..." />
+        <button onclick="lookupRisk()">Check my risk</button>
+      </div>
+      <div class="lookup-result" id="lookup-result"></div>
+
+      <p style="font-size:12px; color:var(--muted); margin-top:8px;">This is a demonstration. Real integration would connect to Melbourne Water's flood mapping data and the VICSES property flood risk card database.</p>
+
+      <h3 style="font-size:16px; font-weight:600; color:var(--navy); margin:24px 0 10px;">Live flood map</h3>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:0;">Check current river levels and flood extent in real time during an event.</p>
+      <a class="map-embed" href="https://emergency.vic.gov.au" target="_blank">
+        <span class="map-icon">🗺️</span>
+        <span>Open VicEmergency Live Map</span>
+        <small>Opens in new tab — official Victorian Government emergency map</small>
+      </a>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <a href="https://www.ses.vic.gov.au/plan-and-stay-safe/flood-guides/maribyrnong-city-council#maribyrnong-township-local-flood-guide" target="_blank" style="flex:1; min-width:200px; display:block; background:var(--sand); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; text-decoration:none; font-size:14px; color:var(--navy); font-weight:500; transition:border-color 0.15s;">
+          📖 VICSES Local Flood Guide for Maribyrnong →
+        </a>
+        <a href="https://letstalk.melbournewater.com.au/maribyrnong-river-flood-model" target="_blank" style="flex:1; min-width:200px; display:block; background:var(--sand); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; text-decoration:none; font-size:14px; color:var(--navy); font-weight:500; transition:border-color 0.15s;">
+          💧 Melbourne Water Flood Model →
+        </a>
+      </div>
+    </div>
+
+    <!-- NEW RESIDENT -->
+    <div class="section-block" id="new-resident">
+      <div class="section-label">New to the area</div>
+      <h2>New to Maribyrnong? Here's what you need to know</h2>
+      <p class="lead">If you've recently moved to Maribyrnong, this section explains the flood risk in this area and what to do before, during, and after a flood event. This information could be critical for your safety.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Understand your flood risk</h4>
+            <p>Parts of Maribyrnong — especially near the Maribyrnong River — flood regularly. Look up your specific address using the tool above.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h4>Sign up for flood alerts</h4>
+            <p>Register for VicEmergency alerts for your area. You'll receive warnings directly when the river is rising.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Request your Flood Risk Card</h4>
+            <p>Every high-risk property in Maribyrnong can receive a personalised card showing their specific flood levels. Available in other languages on request.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div>
+            <h4>Know what a warning means</h4>
+            <p>A flood warning doesn't always mean evacuation. Know what "Minor", "Moderate", and "Major" flooding means for your street.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <div>
+            <h4>Check your insurance</h4>
+            <p>Flood cover is often separate from home and contents insurance. Check your policy specifically for flood damage — or talk to a financial counsellor for free advice.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">6</div>
+          <div>
+            <h4>Join the Neighbourhood Flood Network</h4>
+            <p>Connect with local residents who share flood information and preparedness resources in your neighbourhood.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px; background:var(--accent-light); border-radius:var(--radius-sm); padding:16px 20px; border-left:4px solid var(--accent);">
+        <strong style="font-size:14px; color:#7d4a00;">Also available as a printed guide</strong>
+        <p style="font-size:13px; color:#7d4a00; margin-top:4px;">The new resident flood guide is available in print in multiple languages from the Maribyrnong City Council office at 61 Napier Street, Footscray. Ask at reception.</p>
+      </div>
+    </div>
+
+    <!-- ROLES AND RESPONSIBILITIES -->
+    <div class="section-block" id="roles">
+      <div class="section-label">Transparency</div>
+      <h2>Who is responsible for what</h2>
+      <p class="lead">Flood management involves multiple organisations. Understanding who does what can help you contact the right people quickly and know what to expect.</p>
+
+      <table class="roles-table">
+        <thead>
+          <tr>
+            <th>Organisation</th>
+            <th>Responsible for</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Melbourne Water</strong></td>
+            <td>Managing the Maribyrnong River and waterways. Flood modelling and warning systems. Drainage infrastructure in waterways.</td>
+            <td>131 722 or enquiry@melbournewater.com.au</td>
+          </tr>
+          <tr>
+            <td><strong>Maribyrnong City Council</strong></td>
+            <td>Local drainage and roads. Coordinating community recovery. Distributing flood risk information. Emergency management planning.</td>
+            <td>9688 0200 or floodrecovery@maribyrnong.vic.gov.au</td>
+          </tr>
+          <tr>
+            <td><strong>Victoria SES</strong></td>
+            <td>Emergency flood response. Issuing flood warnings. Sandbagging and rescues during events. Post-flood safety inspections.</td>
+            <td>132 500 (during emergencies)</td>
+          </tr>
+          <tr>
+            <td><strong>Emergency Recovery Victoria</strong></td>
+            <td>Financial assistance after a disaster. Accommodation support. Coordination of recovery services.</td>
+            <td>1800 560 760 (Mon–Fri 8:30am–5pm)</td>
+          </tr>
+          <tr>
+            <td><strong>Residents</strong></td>
+            <td>Maintaining your own property drainage. Having an evacuation plan. Insurance decisions. Knowing your property's flood risk.</td>
+            <td>See resources on this page</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="feedback-box">
+      <h3>Help us improve this page</h3>
+      <p>Is there information missing? A language you need? Something that wasn't clear? Let us know — your feedback directly shapes how we update this page.</p>
+      <div class="feedback-form">
+        <textarea placeholder="Tell us what would have helped you..."></textarea>
+        <button onclick="submitFeedback()">Send feedback</button>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <div class="alert-box">
+        <span class="alert-icon">⚠️</span>
+        <span>River levels are currently <strong>within normal range</strong>. No flood warnings are active for Maribyrnong.</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Emergency contacts</h3>
+      <span class="emergency-number">000</span>
+      <span class="emergency-label">Life-threatening emergency</span>
+      <div style="height:12px;"></div>
+      <span class="emergency-number" style="font-size:22px;">132 500</span>
+      <span class="emergency-label">SES — flood &amp; storm emergency</span>
+      <div style="height:12px;"></div>
+      <span class="emergency-number" style="font-size:22px; color:var(--blue);">1800 560 760</span>
+      <span class="emergency-label">Emergency Recovery Victoria</span>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Quick links</h3>
+      <a class="sidebar-link" href="#urgent-help"><span class="dot" style="background:var(--red)"></span>Urgent help &amp; crisis services</a>
+      <a class="sidebar-link" href="#mental-health"><span class="dot" style="background:var(--mid)"></span>Mental health support</a>
+      <a class="sidebar-link" href="#insurance"><span class="dot" style="background:var(--accent)"></span>Insurance &amp; legal help</a>
+      <a class="sidebar-link" href="#prepare"><span class="dot" style="background:var(--green)"></span>Check my flood risk</a>
+      <a class="sidebar-link" href="#new-resident"><span class="dot" style="background:var(--navy)"></span>New resident guide</a>
+      <a class="sidebar-link" href="#roles"><span class="dot" style="background:var(--muted)"></span>Who is responsible for what</a>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Interpreter help</h3>
+      <p style="font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:10px;">Call <strong style="color:var(--navy)">TIS National on 131 450</strong> (free) before calling any government service. They will provide an interpreter and connect your call.</p>
+      <p style="font-size:12px; color:var(--muted);">Available 24 hours, 7 days.</p>
+    </div>
+
+    <div class="sidebar-card" style="background:var(--navy); border-color:var(--navy);">
+      <h3 style="color:white; border-color:rgba(255,255,255,0.15);">Join the Network</h3>
+      <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6; margin-bottom:14px;">The Maribyrnong Neighbourhood Flood Network connects local residents to share flood information and prepare together.</p>
+      <a href="mailto:floodrecovery@maribyrnong.vic.gov.au" style="display:block; background:white; color:var(--navy); text-align:center; padding:10px; border-radius:20px; font-size:13px; font-weight:600; text-decoration:none;">Express interest →</a>
+    </div>
+
+  </aside>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:1100px; margin:0 auto; padding:0 24px;">
+    <div class="acknowledgement">
+      We acknowledge that we are on the traditional lands of the Kulin Nation. We offer our respect to the Elders of these traditional lands, and through them to all Aboriginal and Torres Strait Islander peoples past, present and emerging.
+    </div>
+  </div>
+  <div class="footer-inner" style="padding:0 24px;">
+    <div>
+      <h4>Maribyrnong City Council</h4>
+      <p style="color:rgba(255,255,255,0.6);">Civic Precinct and Community Hub<br>61 Napier Street, Footscray<br>PO Box 58, West Footscray 3012<br><br>Phone: 9688 0200</p>
+    </div>
+    <div>
+      <h4>Flood recovery</h4>
+      <a href="#">Flood resources</a>
+      <a href="#">Insurance project</a>
+      <a href="#">Recovery programs</a>
+      <a href="#">Community Recovery Committee</a>
+      <a href="#">Flood plan</a>
+    </div>
+    <div>
+      <h4>Emergency</h4>
+      <a href="#">River Watch</a>
+      <a href="#">Storms &amp; flash floods</a>
+      <a href="#">Emergency planning</a>
+      <a href="#">Prepare for an emergency</a>
+    </div>
+    <div>
+      <h4>Support services</h4>
+      <a href="#">Mental health support</a>
+      <a href="#">Community support finder</a>
+      <a href="#">Financial hardship</a>
+      <a href="#">Rates assistance</a>
+    </div>
+  </div>
+  <div class="footer-bottom" style="padding:0 24px;">
+    <span>© 2026 Maribyrnong City Council</span>
+    <span>Privacy &nbsp;·&nbsp; Disclaimer &nbsp;·&nbsp; Accessibility &nbsp;·&nbsp; Sitemap</span>
+  </div>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.res-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.res-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function lookupRisk() {
+    const input = document.getElementById('address-input').value.trim();
+    const result = document.getElementById('lookup-result');
+    if (!input) return;
+
+    const addr = input.toLowerCase();
+    result.className = 'lookup-result show';
+
+    if (addr.includes('somerville') || addr.includes('buckley') || addr.includes('van ness') || addr.includes('raleigh') || addr.includes('burton')) {
+      result.className = 'lookup-result show high';
+      result.innerHTML = '<strong>⚠️ High flood risk</strong> — This address is in a high-risk riverine flood zone. Properties here may be affected by floods with as little as a 1% chance of occurring in any given year. You should have an evacuation plan and consider flood insurance. <a href="#prepare" style="color:var(--red);font-weight:600;">Get your Flood Risk Card →</a>';
+    } else if (addr.includes('footscray') || addr.includes('yarraville') || addr.includes('seddon') || addr.includes('braybrook')) {
+      result.className = 'lookup-result show medium';
+      result.innerHTML = '<strong>📋 Moderate flood risk</strong> — This area has moderate flood risk from storm drainage and river overflow in significant events. We recommend reviewing your insurance coverage and knowing your local evacuation points. <a href="#prepare" style="color:#854F0B;font-weight:600;">Learn more →</a>';
+    } else if (input.length > 5) {
+      result.className = 'lookup-result show low';
+      result.innerHTML = '<strong>✓ Lower flood risk</strong> — This address is not in a high-risk riverine flood zone. However, localised stormwater flooding can affect any property. It\'s still worth having an emergency kit and checking your insurance. <a href="#prepare" style="color:var(--green);font-weight:600;">Prepare anyway →</a>';
+    }
+  }
+
+  document.getElementById('address-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') lookupRisk();
+  });
+
+  function submitFeedback() {
+    const ta = document.querySelector('.feedback-form textarea');
+    if (ta.value.trim()) {
+      ta.value = '';
+      const btn = document.querySelector('.feedback-form button');
+      btn.textContent = 'Thank you — feedback submitted';
+      btn.disabled = true;
+      setTimeout(() => { btn.textContent = 'Send feedback'; btn.disabled = false; }, 3000);
+    }
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── LANGUAGE POPUP ──
+  const LANGS = [
+    { code: 'en',    native: 'English',       sub: 'English',              flag: '🇦🇺' },
+    { code: 'vi',    native: 'Tiếng Việt',    sub: 'Vietnamese',           flag: '🇻🇳' },
+    { code: 'ar',    native: 'العربية',        sub: 'Arabic',               flag: '🇱🇧' },
+    { code: 'zh',    native: '中文（简体）',    sub: 'Chinese Simplified',   flag: '🇨🇳' },
+    { code: 'hi',    native: 'हिन्दी',          sub: 'Hindi',                flag: '🇮🇳' },
+    { code: 'so',    native: 'Soomaali',       sub: 'Somali',               flag: '🇸🇴' },
+    { code: 'pa',    native: 'ਪੰਜਾਬੀ',          sub: 'Punjabi',              flag: '🇮🇳' },
+    { code: 'el',    native: 'Ελληνικά',       sub: 'Greek',                flag: '🇬🇷' },
+    { code: 'it',    native: 'Italiano',       sub: 'Italian',              flag: '🇮🇹' },
+    { code: 'es',    native: 'Español',        sub: 'Spanish',              flag: '🇪🇸' },
+    { code: 'tr',    native: 'Türkçe',         sub: 'Turkish',              flag: '🇹🇷' },
+    { code: 'fil',   native: 'Filipino',       sub: 'Filipino',             flag: '🇵🇭' },
+    { code: 'si',    native: 'සිංහල',           sub: 'Sinhala',              flag: '🇱🇰' },
+    { code: 'ta',    native: 'தமிழ்',           sub: 'Tamil',                flag: '🇱🇰' },
+    { code: 'ur',    native: 'اردو',            sub: 'Urdu',                 flag: '🇵🇰' },
+    { code: 'sw',    native: 'Kiswahili',      sub: 'Swahili',              flag: '🇰🇪' },
+    { code: 'ko',    native: '한국어',           sub: 'Korean',               flag: '🇰🇷' },
+    { code: 'ja',    native: '日本語',           sub: 'Japanese',             flag: '🇯🇵' },
+    { code: 'de',    native: 'Deutsch',        sub: 'German',               flag: '🇩🇪' },
+    { code: 'pt',    native: 'Português',      sub: 'Portuguese',           flag: '🇧🇷' },
+  ];
+
+  function buildPopup() {
+    const overlay = document.createElement('div');
+    overlay.id = 'lang-overlay';
+    overlay.innerHTML = `
+      <style>
+        #lang-overlay {
+          position: fixed; inset: 0; z-index: 9999;
+          background: rgba(13,43,69,0.72);
+          backdrop-filter: blur(6px);
+          display: flex; align-items: center; justify-content: center;
+          padding: 20px;
+          animation: fadeOverlay 0.3s ease;
+        }
+        @keyframes fadeOverlay { from { opacity:0 } to { opacity:1 } }
+
+        #lang-modal {
+          background: white;
+          border-radius: 20px;
+          width: 100%;
+          max-width: 600px;
+          box-shadow: 0 32px 80px rgba(13,43,69,0.35);
+          overflow: hidden;
+          animation: slideUp 0.35s cubic-bezier(0.16,1,0.3,1);
+        }
+        @keyframes slideUp { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:translateY(0) } }
+
+        #lang-modal-header {
+          background: linear-gradient(135deg, #0d2b45, #1a5c8a);
+          padding: 28px 32px 24px;
+          position: relative;
+        }
+        #lang-modal-header .council-row {
+          display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+        }
+        #lang-modal-header .logo-sq {
+          width: 40px; height: 40px;
+          background: rgba(255,255,255,0.15);
+          border-radius: 8px;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 20px;
+        }
+        #lang-modal-header .council-name {
+          font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9);
+          letter-spacing: 0.02em;
+        }
+        #lang-modal-header .council-sub {
+          font-size: 11px; color: rgba(255,255,255,0.5);
+        }
+        #lang-modal-header h2 {
+          font-family: 'DM Serif Display', serif;
+          font-size: 26px; color: white; line-height: 1.2;
+          margin-bottom: 6px;
+        }
+        #lang-modal-header p {
+          font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.5;
+        }
+        #lang-modal-header .skip-btn {
+          position: absolute; top: 20px; right: 20px;
+          background: rgba(255,255,255,0.12);
+          border: 1px solid rgba(255,255,255,0.2);
+          color: rgba(255,255,255,0.7);
+          border-radius: 20px;
+          padding: 5px 14px;
+          font-size: 12px; cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          transition: all 0.15s;
+        }
+        #lang-modal-header .skip-btn:hover {
+          background: rgba(255,255,255,0.22); color: white;
+        }
+
+        #lang-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 8px;
+          padding: 24px;
+          max-height: 360px;
+          overflow-y: auto;
+        }
+        #lang-grid::-webkit-scrollbar { width: 4px; }
+        #lang-grid::-webkit-scrollbar-track { background: #f5f0e8; }
+        #lang-grid::-webkit-scrollbar-thumb { background: #b0c4d8; border-radius: 4px; }
+
+        .lang-option {
+          border: 1.5px solid #e0e0e0;
+          border-radius: 10px;
+          padding: 10px 8px;
+          text-align: center;
+          cursor: pointer;
+          transition: all 0.15s;
+          background: white;
+          font-family: 'DM Sans', sans-serif;
+        }
+        .lang-option:hover {
+          border-color: #1a5c8a;
+          background: #e8f4f8;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(13,43,69,0.1);
+        }
+        .lang-option.selected {
+          border-color: #0d2b45;
+          background: #d6eaf8;
+        }
+        .lang-option .flag { font-size: 22px; display: block; margin-bottom: 5px; }
+        .lang-option .native {
+          display: block; font-size: 13px; font-weight: 600;
+          color: #1a1a2e; line-height: 1.2; margin-bottom: 2px;
+        }
+        .lang-option .subname {
+          display: block; font-size: 10px; color: #888; line-height: 1.2;
+        }
+        .lang-option.en-opt .native { font-size: 12px; }
+
+        #lang-modal-footer {
+          padding: 16px 24px 24px;
+          border-top: 1px solid #eee;
+          display: flex; gap: 10px; justify-content: flex-end; align-items: center;
+        }
+        #lang-modal-footer .note {
+          font-size: 12px; color: #999; flex: 1;
+        }
+        #lang-confirm-btn {
+          background: #0d2b45;
+          color: white;
+          border: none;
+          padding: 11px 28px;
+          border-radius: 24px;
+          font-size: 14px; font-weight: 600;
+          cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          transition: background 0.15s;
+        }
+        #lang-confirm-btn:hover { background: #1a5c8a; }
+        #lang-confirm-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      </style>
+
+      <div id="lang-modal" role="dialog" aria-modal="true" aria-label="Language selection">
+        <div id="lang-modal-header">
+          <div class="council-row">
+            <div class="logo-sq">🌊</div>
+            <div>
+              <div class="council-name">Maribyrnong City Council</div>
+              <div class="council-sub">Flood Recovery &amp; Preparedness</div>
+            </div>
+          </div>
+          <h2>Welcome — choose your language</h2>
+          <p>This page is available in 20 languages. Select yours below.</p>
+          <button class="skip-btn" onclick="dismissPopup()">Continue in English</button>
+        </div>
+
+        <div id="lang-grid"></div>
+
+        <div id="lang-modal-footer">
+          <span class="note">You can change language at any time using the bar at the top of the page.</span>
+          <button id="lang-confirm-btn" disabled onclick="confirmLang()">Confirm language →</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const grid = document.getElementById('lang-grid');
+    let selected = null;
+
+    LANGS.forEach(lang => {
+      const btn = document.createElement('div');
+      btn.className = 'lang-option' + (lang.code === 'en' ? ' en-opt' : '');
+      btn.innerHTML = `
+        <span class="flag">${lang.flag}</span>
+        <span class="native">${lang.native}</span>
+        <span class="subname">${lang.sub}</span>
+      `;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-option').forEach(el => el.classList.remove('selected'));
+        btn.classList.add('selected');
+        selected = lang;
+        document.getElementById('lang-confirm-btn').disabled = false;
+        document.getElementById('lang-confirm-btn').textContent = `Continue in ${lang.native} →`;
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function dismissOverlay(id, cb) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.2s ease';
+      setTimeout(() => { el.remove(); if (cb) cb(); }, 220);
+    }
+  }
+
+  function confirmLang() {
+    sessionStorage.setItem('langSelected', 'true');
+    dismissOverlay('lang-overlay', buildContentsPopup);
+  }
+
+  function dismissPopup() {
+    sessionStorage.setItem('langSelected', 'true');
+    dismissOverlay('lang-overlay', buildContentsPopup);
+  }
+
+  // ── CONTENTS POPUP ──
+  const SECTIONS = [
+    {
+      id: 'emergency',
+      icon: '🆘',
+      label: 'Emergency',
+      color: '#c0392b',
+      colorLight: '#fadbd8',
+      desc: 'I need help right now',
+      items: [
+        { icon: '📞', title: 'Emergency contacts', sub: 'Crisis lines, SES, Recovery hotline', anchor: '#urgent-help' },
+        { icon: '🧠', title: 'Mental health support', sub: 'Lifeline, Head to Health, family services', anchor: '#mental-health' },
+        { icon: '🏠', title: 'Emergency accommodation', sub: 'Where to go if you cannot return home', anchor: '#urgent-help' },
+        { icon: '🌐', title: 'Interpreter services', sub: 'TIS National — free, 24/7, any language', anchor: '#urgent-help' },
+      ]
+    },
+    {
+      id: 'recovery',
+      icon: '📋',
+      label: 'Recovery',
+      color: '#e67e22',
+      colorLight: '#fdebd0',
+      desc: 'Getting back on track',
+      items: [
+        { icon: '🏦', title: 'Insurance guidance', sub: 'How to claim, what to do first', anchor: '#insurance' },
+        { icon: '🔑', title: 'Renters rights', sub: 'Repairs, landlord obligations, VCAT', anchor: '#insurance' },
+        { icon: '⚖️', title: 'Free legal help', sub: 'WestJustice, CALC, Disaster Legal Help', anchor: '#insurance' },
+        { icon: '💸', title: 'Financial counselling', sub: 'If you have no insurance or need hardship help', anchor: '#insurance' },
+      ]
+    },
+    {
+      id: 'prepare',
+      icon: '🗺️',
+      label: 'Preparedness',
+      color: '#1e8449',
+      colorLight: '#d5f5e3',
+      desc: 'Know your risk, be ready',
+      items: [
+        { icon: '📍', title: 'Check my flood risk', sub: 'Enter your address for your risk level', anchor: '#prepare' },
+        { icon: '🗺️', title: 'Live flood map', sub: 'Current river levels via VicEmergency', anchor: '#prepare' },
+        { icon: '🃏', title: 'Flood Risk Card', sub: 'Get your personalised property card', anchor: '#prepare' },
+        { icon: '📢', title: 'Sign up for alerts', sub: 'Register for VicEmergency warnings', anchor: '#prepare' },
+      ]
+    },
+    {
+      id: 'new',
+      icon: '🏠',
+      label: 'New Resident',
+      color: '#1a5c8a',
+      colorLight: '#d6eaf8',
+      desc: "I'm new to Maribyrnong",
+      items: [
+        { icon: '📖', title: 'Understand flood risk here', sub: 'What the Maribyrnong River risk means', anchor: '#new-resident' },
+        { icon: '🚨', title: 'What warnings mean', sub: 'Minor, Moderate, Major — what to do', anchor: '#new-resident' },
+        { icon: '🤝', title: 'Join the community network', sub: 'Neighbourhood Flood Network', anchor: '#new-resident' },
+        { icon: '📋', title: 'Who is responsible for what', sub: 'MCC, Melbourne Water, SES roles', anchor: '#roles' },
+      ]
+    },
+    {
+      id: 'browse',
+      icon: '🔍',
+      label: 'Just Browsing',
+      color: '#5d6d7e',
+      colorLight: '#f0f2f4',
+      desc: 'Explore all resources',
+      items: [
+        { icon: '💬', title: 'Mental health & families', sub: 'Wellbeing, children, family support', anchor: '#mental-health' },
+        { icon: '👨‍👩‍👧', title: 'Family & children support', sub: 'Kids Helpline, Headspace, Salvation Army', anchor: '#mental-health' },
+        { icon: '🏛️', title: 'Council responsibilities', sub: 'What MCC covers and its limits', anchor: '#roles' },
+        { icon: '📣', title: 'Give us feedback', sub: 'Help improve this page for everyone', anchor: '#urgent-help' },
+      ]
+    }
+  ];
+
+  function buildContentsPopup() {
+    const overlay = document.createElement('div');
+    overlay.id = 'contents-overlay';
+    overlay.innerHTML = `
+      <style>
+        #contents-overlay {
+          position: fixed; inset: 0; z-index: 9998;
+          background: rgba(13,43,69,0.72);
+          backdrop-filter: blur(6px);
+          display: flex; align-items: center; justify-content: center;
+          padding: 20px;
+          opacity: 1;
+          transition: opacity 0.2s ease;
+        }
+        #contents-modal {
+          background: white;
+          border-radius: 20px;
+          width: 100%;
+          max-width: 680px;
+          max-height: 90vh;
+          display: flex;
+          flex-direction: column;
+          box-shadow: 0 32px 80px rgba(13,43,69,0.35);
+          overflow: hidden;
+          animation: slideUp2 0.35s cubic-bezier(0.16,1,0.3,1);
+        }
+        @keyframes slideUp2 { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:translateY(0) } }
+        #contents-header {
+          background: linear-gradient(135deg, #0d2b45, #1a5c8a);
+          padding: 22px 28px 20px;
+          flex-shrink: 0;
+          position: relative;
+        }
+        #contents-header .ch-top { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+        #contents-header .ch-logo {
+          width:36px; height:36px;
+          background:rgba(255,255,255,0.15); border-radius:8px;
+          display:flex; align-items:center; justify-content:center; font-size:18px;
+        }
+        #contents-header .ch-name { font-size:12px; font-weight:600; color:rgba(255,255,255,0.85); }
+        #contents-header .ch-sub { font-size:11px; color:rgba(255,255,255,0.45); }
+        #contents-header h2 {
+          font-family:'DM Serif Display',serif;
+          font-size:22px; color:white; margin-bottom:4px;
+        }
+        #contents-header p { font-size:13px; color:rgba(255,255,255,0.6); }
+        #contents-header .close-btn {
+          position:absolute; top:18px; right:18px;
+          background:rgba(255,255,255,0.12);
+          border:1px solid rgba(255,255,255,0.2);
+          color:rgba(255,255,255,0.7);
+          border-radius:20px; padding:4px 14px;
+          font-size:12px; cursor:pointer;
+          font-family:'DM Sans',sans-serif; transition:all 0.15s;
+        }
+        #contents-header .close-btn:hover { background:rgba(255,255,255,0.22); color:white; }
+        #contents-tabs {
+          display:flex; border-bottom:1px solid #e8e8e8;
+          overflow-x:auto; flex-shrink:0; background:#fafafa;
+          scrollbar-width:none;
+        }
+        #contents-tabs::-webkit-scrollbar { display:none; }
+        .ctab {
+          padding:12px 16px; font-size:12px; font-weight:600;
+          border:none; background:none; cursor:pointer;
+          font-family:'DM Sans',sans-serif; color:#888;
+          white-space:nowrap; border-bottom:3px solid transparent;
+          transition:all 0.15s; display:flex; align-items:center; gap:6px;
+          flex-shrink:0;
+        }
+        .ctab:hover { color:#1a5c8a; background:#f0f6fb; }
+        .ctab.active { color:#0d2b45; border-bottom-color: var(--ctab-color, #0d2b45); background:white; }
+        .ctab-icon { font-size:15px; }
+        #contents-body { flex:1; overflow-y:auto; padding:20px 24px 8px; scrollbar-width:thin; }
+        #contents-body::-webkit-scrollbar { width:4px; }
+        #contents-body::-webkit-scrollbar-thumb { background:#b0c4d8; border-radius:4px; }
+        .cpanel { display:none; }
+        .cpanel.active { display:block; }
+        .cpanel-intro {
+          display:flex; align-items:center; gap:12px;
+          padding:14px 16px; border-radius:10px; margin-bottom:16px;
+        }
+        .cpanel-intro .ci-icon { font-size:28px; }
+        .cpanel-intro strong { display:block; font-size:15px; font-weight:600; margin-bottom:2px; }
+        .citem-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+        .citem {
+          display:flex; align-items:flex-start; gap:12px;
+          padding:14px; border:1.5px solid #e8e8e8;
+          border-radius:10px; cursor:pointer;
+          transition:all 0.15s; background:white; text-decoration:none;
+        }
+        .citem:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(13,43,69,0.1); }
+        .citem .ci { font-size:22px; flex-shrink:0; margin-top:1px; }
+        .citem .ct { font-size:13px; font-weight:600; color:#0d2b45; margin-bottom:3px; }
+        .citem .cs { font-size:12px; color:#777; line-height:1.4; }
+        .emergency-box {
+          background:#fadbd8; border:1.5px solid #e74c3c;
+          border-radius:10px; padding:14px 16px; margin-bottom:16px;
+          display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+        }
+        .eb-group { display:flex; flex-direction:column; }
+        .eb-label { font-size:11px; font-weight:600; color:#7b1c1c; text-transform:uppercase; letter-spacing:0.04em; }
+        .eb-num { font-family:'DM Serif Display',serif; font-size:24px; color:#c0392b; line-height:1.1; }
+        .eb-sub { font-size:11px; color:#a93226; }
+        .eb-div { width:1px; background:#e74c3c; opacity:0.3; align-self:stretch; }
+        #contents-footer {
+          padding:14px 24px 20px; border-top:1px solid #eee;
+          display:flex; align-items:center; justify-content:space-between;
+          flex-shrink:0; gap:10px;
+        }
+        .cf-note { font-size:12px; color:#aaa; }
+        #cf-enter-btn {
+          background:#0d2b45; color:white;
+          border:none; padding:10px 24px; border-radius:24px;
+          font-size:14px; font-weight:600; cursor:pointer;
+          font-family:'DM Sans',sans-serif; transition:background 0.15s;
+          white-space:nowrap;
+        }
+      </style>
+      <div id="contents-modal" role="dialog" aria-modal="true">
+        <div id="contents-header">
+          <div class="ch-top">
+            <div class="ch-logo">🌊</div>
+            <div>
+              <div class="ch-name">Maribyrnong City Council</div>
+              <div class="ch-sub">Flood Recovery &amp; Preparedness</div>
+            </div>
+          </div>
+          <h2>What are you looking for today?</h2>
+          <p>Select a category to jump straight to what you need.</p>
+          <button class="close-btn" id="contents-close-btn">Browse full page ↓</button>
+        </div>
+        <div id="contents-tabs"></div>
+        <div id="contents-body"></div>
+        <div id="contents-footer">
+          <span class="cf-note">You can reopen this menu at any time from the top of the page.</span>
+          <button id="cf-enter-btn">Go to section →</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const tabsEl = document.getElementById('contents-tabs');
+    const bodyEl = document.getElementById('contents-body');
+    let activeSection = SECTIONS[0];
+
+    SECTIONS.forEach((sec, i) => {
+      const tab = document.createElement('button');
+      tab.className = 'ctab' + (i === 0 ? ' active' : '');
+      tab.style.setProperty('--ctab-color', sec.color);
+      tab.innerHTML = '<span class="ctab-icon">' + sec.icon + '</span>' + sec.label;
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.cpanel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('cpanel-' + sec.id).classList.add('active');
+        activeSection = sec;
+        updateBtn();
+      });
+      tabsEl.appendChild(tab);
+
+      const panel = document.createElement('div');
+      panel.className = 'cpanel' + (i === 0 ? ' active' : '');
+      panel.id = 'cpanel-' + sec.id;
+
+      const intro = document.createElement('div');
+      intro.className = 'cpanel-intro';
+      intro.style.background = sec.colorLight;
+      intro.innerHTML = '<span class="ci-icon">' + sec.icon + '</span><div><strong style="color:' + sec.color + '">' + sec.label + '</strong><span style="color:' + sec.color + ';opacity:0.8"> — ' + sec.desc + '</span></div>';
+      panel.appendChild(intro);
+
+      if (sec.id === 'emergency') {
+        const eb = document.createElement('div');
+        eb.className = 'emergency-box';
+        eb.innerHTML = '<div class="eb-group"><div class="eb-label">Life-threatening</div><div class="eb-num">000</div></div><div class="eb-div"></div><div class="eb-group"><div class="eb-label">SES Flood &amp; Storm</div><div class="eb-num">132 500</div></div><div class="eb-div"></div><div class="eb-group"><div class="eb-label">Recovery Hotline</div><div class="eb-num" style="font-size:19px">1800 560 760</div><div class="eb-sub">Mon–Fri 8:30am–5pm · Interpreter available</div></div>';
+        panel.appendChild(eb);
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'citem-grid';
+      sec.items.forEach(item => {
+        const a = document.createElement('a');
+        a.className = 'citem';
+        a.href = item.anchor;
+        a.innerHTML = '<span class="ci">' + item.icon + '</span><div><div class="ct">' + item.title + '</div><div class="cs">' + item.sub + '</div></div>';
+        a.addEventListener('mouseover', () => { a.style.borderColor = sec.color; });
+        a.addEventListener('mouseout', () => { a.style.borderColor = '#e8e8e8'; });
+        a.addEventListener('click', (e) => { e.preventDefault(); closeContents(item.anchor); });
+        grid.appendChild(a);
+      });
+      panel.appendChild(grid);
+      bodyEl.appendChild(panel);
+    });
+
+    function updateBtn() {
+      const btn = document.getElementById('cf-enter-btn');
+      btn.textContent = 'Go to ' + activeSection.label + ' →';
+      btn.style.background = activeSection.color;
+    }
+    updateBtn();
+
+    document.getElementById('cf-enter-btn').addEventListener('click', () => {
+      closeContents(activeSection.items[0].anchor);
+    });
+    document.getElementById('contents-close-btn').addEventListener('click', () => {
+      closeContents(null);
+    });
+  }
+
+  function closeContents(anchor) {
+    const el = document.getElementById('contents-overlay');
+    if (el) {
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.remove();
+        if (anchor) {
+          const t = document.querySelector(anchor);
+          if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 220);
+    }
+    sessionStorage.setItem('contentsShown', 'true');
+  }
+
+  // Show on first visit per session
+  if (!sessionStorage.getItem('langSelected')) {
+    buildPopup();
+  } else if (!sessionStorage.getItem('contentsShown')) {
+    buildContentsPopup();
+  }
+</script>
+</body>
+</html>
